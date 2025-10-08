@@ -33,18 +33,18 @@ public class UIManager : MonoBehaviour
     {
         if (string.IsNullOrWhiteSpace(inputNombre.text))
         {
-            MostrarMensaje(" Nombre vacío");
+            MostrarMensaje("Nombre vacío");
             return;
         }
 
         if (!int.TryParse(inputEdad.text, out int edad))
         {
-            MostrarMensaje(" Edad inválida");
+            MostrarMensaje("Edad inválida");
             return;
         }
 
         User nuevo = UserManager.Instance.AñadirUsuario(inputNombre.text, edad);
-        MostrarMensaje(" Usuario nuevo.nombre añadido (ID: nuevo.id)");
+        MostrarMensaje($"Usuario {nuevo.nombre} añadido (ID: {nuevo.id})");
         ActualizarLista();
 
         inputNombre.text = "";
@@ -55,13 +55,15 @@ public class UIManager : MonoBehaviour
     {
         if (!int.TryParse(inputBuscarID.text, out int id))
         {
-            MostrarMensaje(" ID inválido");
+            MostrarMensaje("ID inválido");
             return;
         }
 
         User u = UserManager.Instance.BuscarPorId(id);
-        if (u == null) MostrarMensaje(" Usuario no encontrado");
-        else MostrarMensaje($" {u.nombre}, {u.edad} años (ID {u.id})");
+        if (u == null)
+            MostrarMensaje("Usuario no encontrado");
+        else
+            MostrarMensaje($"{u.nombre}, {u.edad} años (ID {u.id})");
     }
 
     public void BotonMayorEdad()
@@ -74,14 +76,14 @@ public class UIManager : MonoBehaviour
         }
 
         string nombres = string.Join(", ", mayores.Select(u => $"{u.nombre} ({u.edad})"));
-        MostrarMensaje(" Usuario mayor: {nombres}");
+        MostrarMensaje($"Usuario(es) de mayor edad: {nombres}");
     }
 
     public void BotonEliminar()
     {
         if (!int.TryParse(inputBuscarID.text, out int id))
         {
-            MostrarMensaje(" ID inválido");
+            MostrarMensaje("ID inválido");
             return;
         }
 
@@ -101,7 +103,7 @@ public class UIManager : MonoBehaviour
 
         UserManager.Instance.EliminarUsuario(id);
         barraProgreso.gameObject.SetActive(false);
-        MostrarMensaje(" Usuario eliminado");
+        MostrarMensaje("Usuario eliminado");
         ActualizarLista();
     }
 
@@ -113,7 +115,7 @@ public class UIManager : MonoBehaviour
         foreach (User u in UserManager.Instance.ObtenerTodos())
         {
             GameObject item = Instantiate(prefabUsuario, contenedorLista);
-            item.GetComponentInChildren<TMP_Text>().text = "ID: {u.id} - {u.nombre} ({u.edad})";
+            item.GetComponentInChildren<TMP_Text>().text = $"ID: {u.id} - {u.nombre} ({u.edad} años)";
         }
     }
 
